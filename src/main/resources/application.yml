@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sistema-assinaturas
+  datasource:
+    url: jdbc:postgresql://localhost:5432/usuarios
+    username: globo
+    password: globo
