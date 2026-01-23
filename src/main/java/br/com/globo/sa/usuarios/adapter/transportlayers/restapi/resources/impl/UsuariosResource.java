@@ -2,11 +2,11 @@ package br.com.globo.sa.usuarios.adapter.transportlayers.restapi.resources.impl;
 
 import br.com.globo.sa.usuarios.adapter.transportlayers.restapi.dto.request.UsuarioCreateRequest;
 import br.com.globo.sa.usuarios.adapter.transportlayers.restapi.dto.response.UsuarioResponse;
-import br.com.globo.sa.usuarios.adapter.transportlayers.restapi.mappers.UsuarioMapper;
+import br.com.globo.sa.usuarios.adapter.mappers.UsuarioMapper;
 import br.com.globo.sa.usuarios.adapter.transportlayers.restapi.resources.spec.UsuariosResourceSpec;
-import br.com.globo.sa.usuarios.internal.usecases.BuscarTodosUsuarioUseCase;
-import br.com.globo.sa.usuarios.internal.usecases.BuscarUsuarioUseCase;
-import br.com.globo.sa.usuarios.internal.usecases.CriarUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.interactors.BuscarTodosUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.interactors.BuscarUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.interactors.CriarUsuarioUseCase;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 

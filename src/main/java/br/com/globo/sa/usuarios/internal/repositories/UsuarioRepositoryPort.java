@@ -1,4 +1,4 @@
-package br.com.globo.sa.usuarios.internal.interactors;
+package br.com.globo.sa.usuarios.internal.repositories;
 
 import br.com.globo.sa.usuarios.internal.domain.Usuario;
 

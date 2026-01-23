@@ -1,11 +1,9 @@
 package br.com.globo.sa.usuarios.adapter.datasources.adapters;
 
-import br.com.globo.sa.usuarios.adapter.datasources.entities.UsuarioEntity;
-import br.com.globo.sa.usuarios.adapter.datasources.mappers.UsuarioEntityMapper;
 import br.com.globo.sa.usuarios.adapter.datasources.repositories.UsuarioRepository;
-import br.com.globo.sa.usuarios.adapter.transportlayers.restapi.mappers.UsuarioMapper;
+import br.com.globo.sa.usuarios.adapter.mappers.UsuarioMapper;
 import br.com.globo.sa.usuarios.internal.domain.Usuario;
-import br.com.globo.sa.usuarios.internal.interactors.UsuarioRepositoryPort;
+import br.com.globo.sa.usuarios.internal.repositories.UsuarioRepositoryPort;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -16,18 +14,18 @@ import java.util.UUID;
 public class UsuarioAdapter implements UsuarioRepositoryPort {
 
     private final UsuarioRepository repository;
-    private final UsuarioEntityMapper usuarioEntityMapper;
+    private final UsuarioMapper usuarioMapper;
 
-    public UsuarioAdapter(UsuarioRepository repository, UsuarioEntityMapper usuarioEntityMapper) {
+    public UsuarioAdapter(UsuarioRepository repository, UsuarioMapper usuarioMapper) {
         this.repository = repository;
-        this.usuarioEntityMapper = usuarioEntityMapper;
+        this.usuarioMapper = usuarioMapper;
     }
 
     @Override
     public Usuario salvar(Usuario usuario) {
-        var entity = usuarioEntityMapper.toEntitySemId(usuario);
+        var entity = usuarioMapper.toEntitySemId(usuario);
         var salvo = repository.save(entity);
-        return usuarioEntityMapper.toDomain(salvo);
+        return usuarioMapper.toDomain(salvo);
     }
 
     @Override

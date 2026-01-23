@@ -19,8 +19,8 @@ class HexagonalTest {
             layeredArchitecture()
                     .consideringOnlyDependenciesInLayers()
                     .layer("Domain").definedBy("..internal.domain..")
-                    .layer("UseCases").definedBy("..internal.usecases..")
-                    .layer("Ports").definedBy("..internal.interactors..")
+                    .layer("UseCases").definedBy("..internal.interactors..")
+                    .layer("Ports").definedBy("..internal.repositories..")
                     .layer("InternalExceptions").definedBy("..internal.exceptions..")
                     .layer("TransportLayers").definedBy("..adapter.transportlayers..")
                     .layer("Datasources").definedBy("..adapter.datasources..")
@@ -39,6 +39,6 @@ class HexagonalTest {
     @ArchTest
     static final ArchRule usecases_nao_dependem_de_adapters_ou_configs =
             noClasses()
-                    .that().resideInAPackage("..internal.usecases..")
+                    .that().resideInAPackage("..internal.interactors..")
                     .should().dependOnClassesThat().resideInAnyPackage("..adapter..", "..configs..");
 }

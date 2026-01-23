@@ -1,8 +1,8 @@
-package br.com.globo.sa.usuarios.internal.usecases;
+package br.com.globo.sa.usuarios.internal.interactors;
 
 import br.com.globo.sa.usuarios.internal.domain.Usuario;
 import br.com.globo.sa.usuarios.internal.exceptions.ConflictException;
-import br.com.globo.sa.usuarios.internal.interactors.UsuarioRepositoryPort;
+import br.com.globo.sa.usuarios.internal.repositories.UsuarioRepositoryPort;
 
 
 public class CriarUsuarioUseCase {

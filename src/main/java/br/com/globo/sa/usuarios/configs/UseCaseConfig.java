@@ -1,9 +1,9 @@
 package br.com.globo.sa.usuarios.configs;
 
-import br.com.globo.sa.usuarios.internal.interactors.UsuarioRepositoryPort;
-import br.com.globo.sa.usuarios.internal.usecases.BuscarTodosUsuarioUseCase;
-import br.com.globo.sa.usuarios.internal.usecases.BuscarUsuarioUseCase;
-import br.com.globo.sa.usuarios.internal.usecases.CriarUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.repositories.UsuarioRepositoryPort;
+import br.com.globo.sa.usuarios.internal.interactors.BuscarTodosUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.interactors.BuscarUsuarioUseCase;
+import br.com.globo.sa.usuarios.internal.interactors.CriarUsuarioUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
