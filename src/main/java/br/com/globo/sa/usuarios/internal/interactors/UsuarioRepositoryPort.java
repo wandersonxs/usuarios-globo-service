@@ -2,6 +2,7 @@ package br.com.globo.sa.usuarios.internal.interactors;
 
 import br.com.globo.sa.usuarios.internal.domain.Usuario;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -12,4 +13,6 @@ public interface UsuarioRepositoryPort {
     Optional<Usuario> buscarPorId(UUID id);
 
     Optional<Usuario> buscarPorEmail(String email);
+
+    List<Usuario> buscarTodos();
 }

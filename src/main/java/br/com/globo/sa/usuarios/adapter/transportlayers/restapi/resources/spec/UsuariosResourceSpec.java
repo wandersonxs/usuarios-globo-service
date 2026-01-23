@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Tag(name = "Usuários")
@@ -22,4 +23,9 @@ public interface UsuariosResourceSpec {
     @Operation(summary = "Buscar usuário por id")
     @GetMapping(value = "/usuarios/{usuarioId}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable UUID usuarioId);
+
+    @Operation(summary = "Buscar todos usuários")
+    @GetMapping(value = "/usuarios", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<List<UsuarioResponse>> todos();
+
 }

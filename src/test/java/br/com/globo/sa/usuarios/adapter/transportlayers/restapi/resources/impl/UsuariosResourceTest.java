@@ -8,6 +8,7 @@ import br.com.globo.sa.usuarios.internal.domain.Usuario;
 import br.com.globo.sa.usuarios.internal.exceptions.BadRequestException;
 import br.com.globo.sa.usuarios.internal.exceptions.ConflictException;
 import br.com.globo.sa.usuarios.internal.exceptions.NotFoundException;
+import br.com.globo.sa.usuarios.internal.usecases.BuscarTodosUsuarioUseCase;
 import br.com.globo.sa.usuarios.internal.usecases.BuscarUsuarioUseCase;
 import br.com.globo.sa.usuarios.internal.usecases.CriarUsuarioUseCase;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +35,7 @@ class UsuariosResourceTest {
 
     private CriarUsuarioUseCase criarUsuarioUseCase;
     private BuscarUsuarioUseCase buscarUsuarioUseCase;
+    private BuscarTodosUsuarioUseCase buscarTodosUsuarioUseCase;
     private UsuarioMapper usuarioMapper;
 
     @BeforeEach
@@ -43,7 +45,7 @@ class UsuariosResourceTest {
         this.buscarUsuarioUseCase = mock(BuscarUsuarioUseCase.class);
         this.usuarioMapper = mock(UsuarioMapper.class);
 
-        var controller = new UsuariosResource(criarUsuarioUseCase, buscarUsuarioUseCase, usuarioMapper);
+        var controller = new UsuariosResource(criarUsuarioUseCase, buscarUsuarioUseCase, buscarTodosUsuarioUseCase, usuarioMapper);
 
         this.objectMapper = new ObjectMapper();
 

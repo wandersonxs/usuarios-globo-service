@@ -8,6 +8,7 @@ import br.com.globo.sa.usuarios.internal.domain.Usuario;
 import br.com.globo.sa.usuarios.internal.interactors.UsuarioRepositoryPort;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,5 +40,13 @@ public class UsuarioAdapter implements UsuarioRepositoryPort {
     public Optional<Usuario> buscarPorEmail(String email) {
         return repository.findByEmail(email)
                 .map(e -> new Usuario(e.getId(), e.getNome(), e.getEmail()));
+    }
+
+    @Override
+    public List<Usuario> buscarTodos() {
+        return repository.findAll().stream().map(e -> new Usuario(
+                        e.getId(),
+                        e.getNome(),
+                        e.getEmail())).toList();
     }
 }
