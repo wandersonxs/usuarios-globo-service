@@ -178,3 +178,141 @@ mvn clean package
 - A arquitetura é validada automaticamente via testes ArchUnit
 - Casos de uso não dependem de adapters ou configurações
 - O domínio permanece isolado de frameworks e infraestrutura
+
+
+## 🚀 Guia de Configuração e Teste
+
+### 1. Clonar os Repositórios
+
+Como as imagens ainda não estão no Docker Hub, é necessário baixar os projetos e rodá-los localmente (via sua IDE ou terminal):
+
+* **USUÁRIOS:** [Link do Repositório](https://github.com/wandersonxs/usuarios-globo-service)
+* **ASSINATURAS:** [Link do Repositório](https://github.com/wandersonxs/assinaturas-globo-service)
+* **PAGAMENTOS:** [Link do Repositório](https://github.com/wandersonxs/pagamentos-globo-service)
+
+### 2. Preparar o Ambiente (Docker)
+
+No projeto **ASSINATURAS**, acesse a pasta `docker` na raiz e execute o comando abaixo para subir o banco de dados PostgreSQL e o cluster Kafka:
+
+```bash
+docker-compose up -d
+
+```
+
+### 3. Conexão com o Banco de Dados
+
+O ambiente subirá dois bancos de dados principais. Certifique-se de que as tabelas foram criadas conforme o script de inicialização:
+
+* `database: usuarios`
+* `database: assinaturas`
+
+---
+
+## 🧪 Roteiro de Testes
+
+### Cenário 1: Assinatura com Pagamento Aprovado
+
+O módulo de pagamento simula aprovação automática para os planos **PREMIUM** e **BÁSICO**.
+
+**A. Criar um Usuário:**
+
+```bash
+curl -X 'POST' \
+  'http://localhost:8080/v1/usuarios' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "nome": "XPTO2",
+  "email": "xpto2@example.com"
+}'
+
+```
+
+**B. Criar Assinatura (Substitua o `usuarioId` pelo ID retornado acima):**
+*Nota: Utilize a data atual para que os jobs de renovação processem o registro.*
+
+```bash
+curl -X 'POST' \
+  'http://localhost:8081/v1/assinaturas' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "usuarioId": "ID_DO_PASSO_A",
+  "plano": "PREMIUM",
+  "dataInicio": "2025-12-23",
+  "dataExpiracao": "2026-01-23"
+}'
+
+```
+
+**C. Validar no Banco `assinaturas`:**
+Verifique se o status está como `ATIVA` e se as mensagens de Outbox foram publicadas.
+
+```sql
+SELECT * FROM assinaturas;
+SELECT * FROM renovacoes_assinatura;
+SELECT * FROM outbox_messages;
+
+```
+
+---
+
+### Cenário 2: Assinatura com Pagamento Recusado
+
+O módulo de pagamento simula **reprovação** para o plano **FAMILIA**.
+
+**A. Criar novo Usuário:**
+
+```bash
+curl -X 'POST' \
+  'http://localhost:8080/v1/usuarios' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "nome": "XPTO_RECUSADO",
+  "email": "recusado@example.com"
+}'
+
+```
+
+**B. Criar Assinatura FAMILIA:**
+
+```bash
+curl -X 'POST' \
+  'http://localhost:8081/v1/assinaturas' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "usuarioId": "ID_DO_PASSO_A",
+  "plano": "FAMILIA",
+  "dataInicio": "2025-12-23",
+  "dataExpiracao": "2026-01-23"
+}'
+
+```
+
+**C. Validar Suspensão:**
+Aguarde alguns minutos (tempo dos retries do Job). A assinatura deve evoluir para o status `SUSPENSA` após as tentativas de cobrança falharem.
+
+```sql
+-- Deve mostrar status 'SUSPENSA' e falhas_renovacao: 3
+SELECT * FROM assinaturas;
+
+-- Deve conter a mensagem: "PAGAMENTO RECUSADO PELA OPERADORA"
+SELECT * FROM renovacoes_assinatura;
+
+```
+
+---
+
+## 🛠 Tecnologias Utilizadas
+
+* **Java 25 / Spring Boot 4.x**
+* **PostgreSQL** (Bancos de Usuários e Assinaturas)
+* **Apache Kafka** (Comunicação Assíncrona)
+* **ShedLock** (Gestão de concorrência em Jobs)
+* **Transactional Outbox Pattern** (Garantia de entrega de eventos)
+
+---
+
+*Desenvolvido por Wanderson - 2026*
